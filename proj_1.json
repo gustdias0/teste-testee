@@ -1,0 +1,49 @@
+import json
+import random
+import pandas as pd
+
+# --- ETAPA 1: EXTRACT (Extração) ---
+# Como a API está off, simulamos a lista de usuários que viria do 'GET /users/{id}'
+print("🔄 [Extract] Obtendo dados dos usuários...")
+
+users = [
+    {'id': 1, 'name': 'Gus', 'news': []},
+    {'id': 2, 'name': 'Maria', 'news': []},
+    {'id': 3, 'name': 'João', 'news': []}
+]
+print(f"✅ {len(users)} usuários extraídos.")
+
+# --- ETAPA 2: TRANSFORM (Transformação) ---
+# Aqui a IA entraria. Para simplificar e rodar rápido, criei um "gerador" local.
+# Se quiser usar a OpenAI real, basta descomentar a parte da API Key no seu código original.
+
+print("\n🧠 [Transform] Gerando mensagens de marketing...")
+
+def generate_ai_news_mock(user):
+    # Simulando a resposta do ChatGPT
+    mensagens_possiveis = [
+        f"{user['name']}, invista hoje e garanta sua liberdade financeira!",
+        f"Olá {user['name']}, seu dinheiro pode render mais com nossos novos fundos.",
+        f"Não deixe o dinheiro parado, {user['name']}. Comece a investir agora."
+    ]
+    return random.choice(mensagens_possiveis)
+
+for user in users:
+    news_content = generate_ai_news_mock(user)
+    
+    # Adicionando a nova "news" na estrutura do usuário
+    user['news'].append({
+        "icon": "https://digitalinnovationone.github.io/santander-dev-week-2023-api/icons/credit.svg",
+        "description": news_content
+    })
+    print(f"   -> Mensagem gerada para {user['name']}: \"{news_content}\"")
+
+# --- ETAPA 3: LOAD (Carregamento) ---
+# Como a API de 'PUT' também não existe mais, salvamos o resultado num arquivo JSON.
+
+print("\n💾 [Load] Salvando dados transformados...")
+
+with open('sdw2023_etl_concluido.json', 'w', encoding='utf-8') as f:
+    json.dump(users, f, indent=2, ensure_ascii=False)
+
+print("✅ Processo finalizado! Arquivo 'sdw2023_etl_concluido.json' criado com sucesso.")
